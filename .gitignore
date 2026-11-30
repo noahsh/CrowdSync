@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-ssr/
+test-results/
+playwright-report/
+blob-report/
+.tmp-*
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log

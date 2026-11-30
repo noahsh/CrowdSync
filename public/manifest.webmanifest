@@ -1,0 +1,20 @@
+{
+  "name": "CrowdSync — Synchronized Light & Sound Array",
+  "short_name": "CrowdSync",
+  "description": "Turn every phone in the room into one synchronized speaker array and seat-mapped light show.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07080D",
+  "theme_color": "#07080D",
+  "categories": ["music", "entertainment", "utilities"],
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
