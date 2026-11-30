@@ -182,7 +182,7 @@ offset = ((t1 - t0) + (t2 - t3)) / 2  // host_clock - guest_clock
 
 - `getSyncedTimeMs()` = `performance.now() + offset`.
 - Host's synced time is just `performance.now()`.
-- **Sampler:** sliding window of the last **12** samples. Sort by RTT; discard the worst 25% and the best 25% (top/bottom 3 of 12) to reject jitter spikes. Remaining 6 samples are averaged with inverse-RTT weights. First valid sample seeds the offset directly; subsequent windows get a light EMA (`α=0.35`) to avoid display jumps while converging fast.
+- **Sampler:** sliding window of the last **12** samples. Sort by RTT; discard the worst 25% and the best 25% (top/bottom 3 of 12) to reject jitter spikes. Remaining 6 samples are averaged with inverse-RTT weights. First valid sample seeds the offset directly; subsequent windows get a light EMA (`α=0.4`) to avoid display jumps while converging fast.
 - **Accuracy:** `max(0.3, weightedRtt / 2)` — half the trimmed round-trip is the worst-case one-way error bound. Exposed as `±X.Xms`.
 - **Cadence:** initial burst of 6 pings at 150 ms after discovery, then **every 5 s** a burst of 3 pings at 250 ms. This replenishes the 12-sample window and defeats oscillator drift.
 - **Time domains:** only monotonic `performance.now()` is used for sync. `Date.now()` is never trusted. Audio scheduling converts synced time → `AudioContext.currentTime` at call time.
